@@ -41,7 +41,7 @@ static struct mailmime * get_multipart_related(MessageBuilder * builder, const c
     return mime;
 }
 
-static struct mailmime * get_multipart_signed_pgp(MessageBuilder * builder, const char * boundary_prefix)
+static struct mailmime * get_multipart_signed_pgp(MessageBuilder * builder, const char * boundary_prefix, String * micalg)
 {
     struct mailmime * mime;
 
@@ -49,6 +49,10 @@ static struct mailmime * get_multipart_signed_pgp(MessageBuilder * builder, cons
     struct mailmime_parameter * param = mailmime_param_new_with_data((char *) "protocol", (char *) "application/pgp-signature");
 
     clist_append(mime->mm_content_type->ct_parameters, param);
+    if (micalg != NULL) {
+        param = mailmime_param_new_with_data((char *) "micalg", (char *) micalg->UTF8Characters());
+        clist_append(mime->mm_content_type->ct_parameters, param);
+    }
     
     return mime;
 }
@@ -877,6 +881,11 @@ struct mailmime * get_signature_part(Data * signature)
 
 Data * MessageBuilder::openPGPSignedMessageDataWithSignatureData(Data * signature)
 {
+    return openPGPSignedMessageDataWithSignatureData(signature, NULL);
+}
+
+Data * MessageBuilder::openPGPSignedMessageDataWithSignatureData(Data * signature, String * micalg)
+{
     struct mailimf_fields * fields;
     struct mailmime * mime;
     
@@ -885,7 +894,7 @@ Data * MessageBuilder::openPGPSignedMessageDataWithSignatureData(Data * signatur
     mime = mailmime_new_message_data(NULL);
     mailmime_set_imf_fields(mime, fields);
     
-    struct mailmime * multipart = get_multipart_signed_pgp(NULL, MCUTF8(boundaryPrefix()));
+    struct mailmime * multipart = get_multipart_signed_pgp(NULL, MCUTF8(boundaryPrefix()), micalg);
     add_attachment(NULL, mime, multipart, MCUTF8(boundaryPrefix()));
     struct mailmime * part_to_sign = mimeAndFilterBccAndForEncryption(false, true);
     add_attachment(NULL, multipart, part_to_sign, MCUTF8(boundaryPrefix()));

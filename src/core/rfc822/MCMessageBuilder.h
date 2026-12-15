@@ -51,6 +51,7 @@ namespace mailcore {
         virtual String * plainTextBodyRendering(bool stripWhitespace);
         
         virtual Data * openPGPSignedMessageDataWithSignatureData(Data * signature);
+        Data * openPGPSignedMessageDataWithSignatureData(Data * signature, String * micalg);
         virtual Data * openPGPEncryptedMessageDataWithEncryptedData(Data * encryptedData);
         
     public: // subclass behavior

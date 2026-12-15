@@ -108,6 +108,11 @@ MCO_OBJC_SYNTHESIZE_STRING(setBoundaryPrefix, boundaryPrefix)
     return MCO_TO_OBJC(MCO_NATIVE_INSTANCE->plainTextBodyRendering(stripWhitespace));
 }
 
+- (NSData *) openPGPSignedMessageDataWithSignatureData:(NSData *)signature micalg:(NSString *)micalg
+{
+    return MCO_TO_OBJC(MCO_NATIVE_INSTANCE->openPGPSignedMessageDataWithSignatureData(MCO_FROM_OBJC(mailcore::Data, signature), MCO_FROM_OBJC(mailcore::String, micalg)));
+}
+
 - (NSData *) openPGPSignedMessageDataWithSignatureData:(NSData *)signature
 {
     return MCO_TO_OBJC(MCO_NATIVE_INSTANCE->openPGPSignedMessageDataWithSignatureData(MCO_FROM_OBJC(mailcore::Data, signature)));

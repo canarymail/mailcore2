@@ -72,6 +72,9 @@
  */
 - (NSData *) openPGPSignedMessageDataWithSignatureData:(NSData *)signature;
 
+/** Supply the RFC 3156 hash identifier used to sign the message, e.g. pgp-sha512. */
+- (NSData *) openPGPSignedMessageDataWithSignatureData:(NSData *)signature micalg:(NSString *)micalg;
+
 /**
  Returns an OpenPGP encrypted message with a given encrypted data.
  The encrypted data needs to be computed before calling this method.
