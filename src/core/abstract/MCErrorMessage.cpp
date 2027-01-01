@@ -55,6 +55,10 @@ static const char * localizedDescriptionTable[] = {
     "Missing hostname",                                                              /** MCOErrorMissingHostname */
     "Operation Disconnected",                                                        /** MCOErrorDisconnected */
     "Operation Cancelled",                                                           /** MCOErrorCancelled */
+    "The folder is in an invalid state",                                             /** MCOErrorFolderState */
+    "The IDLE operation was interrupted",                                            /** MCOErrorIdleInterrupted */
+    "The IDLE operation could not be set up",                                        /** MCOErrorIdleSetupFailure */
+    "The server did not confirm that it accepted the message.",                      /** MCOErrorSendMessageUnconfirmed */
 };
 
 String * mailcore::errorMessageWithErrorCode(ErrorCode errorCode)

@@ -269,6 +269,7 @@ namespace mailcore {
         ErrorFolderState,
         ErrorIdleInterrupted,
         ErrorIdleSetupFailure,
+        ErrorSendMessageUnconfirmed,
     };
     
     enum PartType {
