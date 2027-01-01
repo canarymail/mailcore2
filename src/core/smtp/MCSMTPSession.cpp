@@ -783,6 +783,12 @@ void SMTPSession::internalSendMessage(Address * from, Array * recipients, Data *
         mShouldDisconnect = true;
         goto err;
     }
+    else if (r == MAILSMTP_ERROR_DATA_RESPONSE_LOST) {
+        // The server may have accepted the message, unlike with ErrorConnection.
+        * pError = ErrorSendMessageUnconfirmed;
+        mShouldDisconnect = true;
+        goto err;
+    }
     else if (r == MAILSMTP_ERROR_EXCEED_STORAGE_ALLOCATION) {
         if ((mLastSMTPResponse != NULL) && (mLastSMTPResponse->locationOfString(MCSTR("5.7.0")) != -1)) {
             * pError = ErrorSendMessageIllegalAttachment;

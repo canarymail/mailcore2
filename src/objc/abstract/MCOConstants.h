@@ -446,6 +446,8 @@ typedef NS_ENUM(NSInteger, MCOErrorCode) {
     MCOErrorIdleInterrupted,
     /** Idle failed to setup */
     MCOErrorIdleSetupFailure,
+    /** SMTP: The whole message was sent but the server's reply never arrived. It may have been accepted. */
+    MCOErrorSendMessageUnconfirmed,
     /** The count of all errors */
     MCOErrorCodeCount,
 };
